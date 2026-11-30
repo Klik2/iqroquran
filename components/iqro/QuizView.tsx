@@ -118,7 +118,7 @@ const QuizView: React.FC<QuizViewProps> = ({ levelData }) => {
         return (
             <div className="text-center p-8 bg-gray-50 dark:bg-dark-blue-card rounded-2xl border border-gray-200 dark:border-gray-700">
                 <h3 className="text-xl font-bold text-slate-800 dark:text-white">{t('quizNotAvailable' as TranslationKeys)}</h3>
-                <p className="text-slate-500 mt-2 text-sm">Pastikan ada cukup materi untuk membuat kuis.</p>
+                <p className="text-slate-500 mt-2 text-sm">{t('quizNeedMoreItems')}</p>
             </div>
         );
     }

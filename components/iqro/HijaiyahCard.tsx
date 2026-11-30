@@ -4,6 +4,7 @@ import { Loader2, Bookmark, CheckCircle2, Info, X } from 'lucide-react';
 import { useIqroProgress } from '../../hooks/useIqroProgress';
 import { useIqroBookmarks, IqroBookmark } from '../../hooks/useIqroBookmarks';
 import { IqroItem } from '../../types';
+import { useTranslation } from '../../contexts/LanguageContext';
 
 interface HijaiyahCardProps {
     id: string;
@@ -32,6 +33,7 @@ export const HijaiyahCard: React.FC<HijaiyahCardProps> = ({
 }) => {
     const { progress } = useIqroProgress();
     const { isBookmarked, toggleBookmark } = useIqroBookmarks();
+    const { t } = useTranslation();
     const [showTooltip, setShowTooltip] = useState(false);
 
     const bookmarked = isBookmarked(id);
@@ -81,7 +83,7 @@ export const HijaiyahCard: React.FC<HijaiyahCardProps> = ({
             <button
                 onClick={() => onPlay(item.char, item.latin, id)}
                 disabled={isLoading}
-                aria-label={`Bunyikan ${item.char}`}
+                aria-label={`${t('soundCharLabel')} ${item.char}`}
                 className={`${cardBaseClasses} ${stateClasses} ${playingClasses} ${loadingClasses} ${sizeClasses}`}
             >
                 {isLoading && (
@@ -119,18 +121,18 @@ export const HijaiyahCard: React.FC<HijaiyahCardProps> = ({
                     <button 
                         onClick={toggleTooltip}
                         className={`p-1.5 rounded-xl transition-all shadow-sm ${showTooltip ? 'bg-emerald-600 text-white' : 'bg-white/90 dark:bg-slate-700/90 text-slate-400 hover:text-emerald-600'}`}
-                        aria-label="Tampilkan keterangan cara baca"
+                        aria-label={t('showPronunciationTip')}
                     >
                         {showTooltip ? <X size={14} /> : <Info size={14} />}
                     </button>
                     
                     {showTooltip && (
                         <div 
-                            className="absolute top-full right-0 mt-2 w-48 sm:w-56 bg-slate-900 text-white text-[10px] sm:text-xs p-3 rounded-xl shadow-2xl z-30 animate-in fade-in zoom-in duration-200 origin-top-right border border-slate-700"
+                            className="absolute top-full right-0 mt-2 w-44 sm:w-56 max-w-[65vw] bg-slate-900 text-white text-[10px] sm:text-xs p-3 rounded-xl shadow-2xl z-30 animate-in fade-in zoom-in duration-200 origin-top-right border border-slate-700"
                             onClick={(e) => e.stopPropagation()}
                         >
                             <p className="font-bold mb-1 text-emerald-light border-b border-slate-700 pb-1 flex items-center gap-1 uppercase tracking-tighter">
-                                <Info size={12} /> Keterangan
+                                <Info size={12} /> {t('tipTitle')}
                             </p>
                             <p className="leading-relaxed opacity-90 italic">{item.keterangan}</p>
                             <div className="absolute bottom-full right-3 -mb-1 border-8 border-transparent border-b-slate-900"></div>
@@ -143,7 +145,7 @@ export const HijaiyahCard: React.FC<HijaiyahCardProps> = ({
                 <button 
                     onClick={handleToggleBookmark}
                     className="absolute bottom-1.5 right-1.5 p-1 text-gray-300 hover:text-gold-dark transition-all opacity-0 group-hover:opacity-100 focus:opacity-100"
-                    aria-label={bookmarked ? 'Hapus bookmark' : 'Tambah bookmark'}
+                    aria-label={bookmarked ? t('removeBookmark') : t('addBookmark')}
                 >
                     <Bookmark size={16} fill={bookmarked ? 'currentColor' : 'none'} className={bookmarked ? 'text-gold-dark' : ''}/>
                 </button>
