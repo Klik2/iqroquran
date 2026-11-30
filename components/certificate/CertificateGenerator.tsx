@@ -74,7 +74,14 @@ const CertificateGenerator: React.FC<CertificateGeneratorProps> = ({ data, certi
   };
 
   const displayLang = data.appLanguage;
-  const currentLocaleDate = new Date(data.date).toLocaleDateString(displayLang === 'ar' ? 'ar-SA' : 'id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+  const currentLocaleDate = (() => {
+    const locale = displayLang === 'id' ? 'id-ID' : displayLang === 'ar' ? 'ar-SA' : displayLang;
+    try {
+      return new Date(data.date).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' });
+    } catch {
+      return new Date(data.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+  })();
 
   return (
     <div 
@@ -86,7 +93,7 @@ const CertificateGenerator: React.FC<CertificateGeneratorProps> = ({ data, certi
             <p className="text-xl text-emerald-dark" style={{ color: '#036666' }}>{getCertificateText('atasKaruniaAllah', displayLang)}</p>
             <h1 className="text-5xl font-bold text-gold-dark mt-4 mb-4" style={{ color: '#D4AF37' }}>{getCertificateText('sertifikatHafalan', displayLang)}</h1>
             <p className="text-xl text-slate-700">{getCertificateText('diberikanKepada', displayLang)}</p>
-            <p className="text-4xl font-bold mt-2 mb-4 text-emerald-dark" style={{ color: '#036666' }}>{userNameInput || "Pengguna Iqro"}</p>
+            <p className="text-4xl font-bold mt-2 mb-4 text-emerald-dark" style={{ color: '#036666' }}>{userNameInput || t('defaultIqroUser')}</p>
             <p className="text-xl text-slate-700">{getCertificateText('atasKeberhasilan', displayLang)}</p>
             <p className="text-3xl font-bold text-gold-dark mt-4 mb-4" style={{ color: '#D4AF37' }}>{getCertificateText('levelTitle', displayLang)}</p>
             
@@ -103,7 +110,7 @@ const CertificateGenerator: React.FC<CertificateGeneratorProps> = ({ data, certi
                     <p className="text-lg font-bold text-emerald-dark" style={{ color: '#036666' }}>{currentLocaleDate}</p>
                 </div>
                 <div className="text-right space-y-2">
-                    <p className="text-lg text-slate-700">Tanda Tangan:</p>
+                    <p className="text-lg text-slate-700">{t('signatureLabel')}</p>
                     <p className="text-2xl font-bold text-gold-dark" style={{ color: '#D4AF37' }}>{getCertificateText('tandaTanganAI', displayLang)}</p>
                 </div>
             </div>
