@@ -17,7 +17,7 @@ const AdminLogin: React.FC = () => {
       localStorage.setItem('isAdminLoggedIn', 'true');
       navigate('/admin/stats');
     } else {
-      setError('Invalid admin credentials');
+      setError(t('invalidAdminCredentials' as TranslationKeys));
     }
   };
 
@@ -29,10 +29,10 @@ const AdminLogin: React.FC = () => {
             <ShieldAlert className="h-8 w-8 text-emerald-600 dark:text-emerald-400" />
           </div>
           <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">
-            Admin Access
+            {t('adminAccessTitle' as TranslationKeys)}
           </h2>
           <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-            Please sign in to access restricted statistics
+            {t('adminAccessSubtitle' as TranslationKeys)}
           </p>
         </div>
         
@@ -46,7 +46,7 @@ const AdminLogin: React.FC = () => {
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Username
+                {t('usernameLabel' as TranslationKeys)}
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -58,14 +58,14 @@ const AdminLogin: React.FC = () => {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   className="block w-full pl-10 pr-3 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-dark-blue text-gray-900 dark:text-white focus:ring-emerald-500 focus:border-emerald-500"
-                  placeholder="Admin Username"
+                  placeholder={t('adminUsernamePlaceholder' as TranslationKeys)}
                 />
               </div>
             </div>
             
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Password
+                {t('passwordLabel' as TranslationKeys)}
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -88,7 +88,7 @@ const AdminLogin: React.FC = () => {
               type="submit"
               className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-xl text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 transition-all shadow-lg shadow-emerald-500/20"
             >
-              Sign In to Admin Panel
+              {t('signInAdminPanel' as TranslationKeys)}
             </button>
           </div>
         </form>
@@ -98,7 +98,7 @@ const AdminLogin: React.FC = () => {
             onClick={() => navigate('/')}
             className="text-sm text-emerald-600 dark:text-emerald-400 hover:underline"
           >
-            Back to Dashboard
+            {t('backToDashboard' as TranslationKeys)}
           </button>
         </div>
       </div>

@@ -14,6 +14,7 @@ import { formatHonorifics } from '../utils/honorifics';
 import { toArabicNumerals } from '../utils/arabicNumbers';
 import { useTranslation, TranslationKeys } from '../contexts/LanguageContext';
 import { useBookmarks } from '../contexts/BookmarkContext';
+import { useReadingProgress } from '../hooks/useReadingProgress';
 import { Ayah, Surah } from '../types'; 
 import { ErrorMessage } from '../components/ui/Feedback'; // Import ErrorMessage
 
@@ -36,6 +37,7 @@ const JuzDetail: React.FC = () => {
   const [copiedId, setCopiedId] = useState<number | null>(null);
   const { t } = useTranslation();
   const { addBookmark, removeBookmark, isBookmarked } = useBookmarks();
+  const { markReadingActivity } = useReadingProgress();
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -46,6 +48,7 @@ const JuzDetail: React.FC = () => {
       setError(null);
       const res = await fetchJuz(parseInt(number), translationLang); 
       setData(res);
+      markReadingActivity();
       if (availableTranslations.length === 0) {
         const editions = await fetchTranslationEditions();
         setAvailableTranslations(editions);
@@ -239,10 +242,10 @@ const JuzDetail: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <span className="px-3 py-1 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 rounded-full text-[10px] font-black uppercase tracking-wider">
-                          Ayah {ayah.numberInSurah}
+                          {t('ayah' as TranslationKeys)} {ayah.numberInSurah}
                         </span>
                         <span className="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 rounded-full text-[10px] font-black uppercase tracking-wider">
-                          Page {ayah.page}
+                          {t('pageLabel' as TranslationKeys)} {ayah.page}
                         </span>
                       </div>
                     </div>
@@ -304,7 +307,8 @@ const JuzDetail: React.FC = () => {
                       <button 
                         onClick={() => handleWhatsAppShare(ayah, formattedTranslation)}
                         className="p-2.5 bg-slate-50 dark:bg-slate-800 text-slate-400 rounded-xl hover:bg-emerald-600 hover:text-white transition-all shadow-sm min-h-[44px] min-w-[44px]"
-                        title="Share to WhatsApp"
+                        title={t('shareToWhatsApp' as TranslationKeys)}
+                        aria-label={t('shareToWhatsApp' as TranslationKeys)}
                       >
                         <MessageCircle size={18} />
                       </button>

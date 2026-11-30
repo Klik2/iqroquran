@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { usePopup } from '../contexts/PopupContext';
 import { useTranslation, TranslationKeys } from '../contexts/LanguageContext';
 import { Save, X } from 'lucide-react';
+import { triggerHaptic } from '../utils/haptics';
 
 const PopupEntry: React.FC = () => {
     const { names, saveNames } = usePopup();
@@ -15,6 +16,7 @@ const PopupEntry: React.FC = () => {
 
     const handleSave = () => {
         saveNames(nameInput);
+        triggerHaptic('success');
         setIsSaved(true);
         setTimeout(() => setIsSaved(false), 2000);
     };
@@ -26,7 +28,7 @@ const PopupEntry: React.FC = () => {
                 <button 
                     onClick={() => navigate('/')} 
                     className="absolute -top-2 -right-2 p-2 text-gray-500 hover:text-gray-800 dark:hover:text-white rounded-full sm:right-0 sm:-top-2"
-                    aria-label="Tutup"
+                    aria-label={t('close' as TranslationKeys)}
                 >
                     <X size={24} />
                 </button>
@@ -48,7 +50,7 @@ const PopupEntry: React.FC = () => {
                             onChange={(e) => setNameInput(e.target.value)}
                             rows={4}
                             className="w-full p-3 bg-gray-100 dark:bg-dark-blue border-2 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-dark focus:border-transparent transition"
-                            placeholder="Contoh: Ayah, Ibu, Kakak, ..."
+                            placeholder={t('popupPlaceholder' as TranslationKeys)}
                             title={t('popupTooltip' as TranslationKeys)}
                         />
                     </div>

@@ -152,7 +152,7 @@ const Mushaf: React.FC = () => {
                         {juzNum}.
                         </div>
                         <div className="flex-1">
-                        <h3 className="font-bold text-lg text-slate-900 dark:text-white group-hover:text-emerald-600 transition-colors">Juz {juzNum}</h3>
+                        <h3 className="font-bold text-lg text-slate-900 dark:text-white group-hover:text-emerald-600 transition-colors">{t('juz' as TranslationKeys)} {juzNum}</h3>
                         </div>
                     </button>
                 ))}

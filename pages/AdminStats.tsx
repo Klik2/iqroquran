@@ -145,17 +145,17 @@ const AdminStats: React.FC = () => {
                                     <button
                                         onClick={() => setVocalStudioApiHealthy(!isVocalStudioApiHealthy)}
                                         className={`px-4 py-2 rounded-lg text-sm font-semibold transition ${isVocalStudioApiHealthy ? 'bg-red-500 text-white hover:bg-red-600' : 'bg-green-500 text-white hover:bg-green-600'}`}
-                                        aria-label={isVocalStudioApiHealthy ? "Simulasikan kegagalan Vocal Studio API" : "Simulasikan Vocal Studio API sehat"}
+                                        aria-label={isVocalStudioApiHealthy ? t('simulateApiFailure' as TranslationKeys) : t('simulateApiHealthy' as TranslationKeys)}
                                     >
-                                        {isVocalStudioApiHealthy ? 'Simulasikan Kegagalan API' : 'Simulasikan API Sehat'}
+                                        {isVocalStudioApiHealthy ? t('simulateApiFailure' as TranslationKeys) : t('simulateApiHealthy' as TranslationKeys)}
                                     </button>
                                     {!isVocalStudioApiHealthy && (
                                         <button
                                             onClick={triggerApiHealthCheck}
                                             className="ml-2 px-4 py-2 rounded-lg text-sm font-semibold bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600"
-                                            aria-label="Coba lagi cek API Vocal Studio"
+                                            aria-label={t('retryCheckApi' as TranslationKeys)}
                                         >
-                                            Coba Lagi Cek API
+                                            {t('retryCheckApi' as TranslationKeys)}
                                         </button>
                                     )}
                                 </div>

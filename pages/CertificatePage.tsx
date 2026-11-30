@@ -15,7 +15,7 @@ const CertificatePage: React.FC = () => {
   const certificateRef = useRef<HTMLDivElement>(null);
 
   const [isGenerating, setIsGenerating] = useState(false);
-  const [userName, setUserName] = useState<string>(userNameParam || 'Pengguna Iqro');
+  const [userName, setUserName] = useState<string>(userNameParam || t('defaultIqroUser' as TranslationKeys));
 
   // Parse score from param or default
   const score = scoreParam ? parseInt(scoreParam, 10) : 0;

@@ -10,6 +10,7 @@ import html2canvas from 'html2canvas';
 import { decodeAudio, decodeAudioData } from '../services/geminiService';
 import CertificateGenerator from '../components/certificate/CertificateGenerator'; // NEW IMPORT
 import { CertificateData } from '../types'; // NEW IMPORT
+import { triggerHaptic } from '../utils/haptics';
 
 interface AyahForQuiz {
     number: number;
@@ -56,9 +57,7 @@ const SetoranBerhadiah: React.FC = () => {
 
     // Haptic Feedback
     const startHapticFeedback = (pattern: VibratePattern) => {
-        if (navigator.vibrate) {
-            navigator.vibrate(pattern);
-        }
+        triggerHaptic(pattern);
     };
 
     // Resets all recording-related state and stops audio
@@ -296,8 +295,8 @@ const SetoranBerhadiah: React.FC = () => {
 
     // Certificate data for CertificateGenerator component
     const certificateData: CertificateData = {
-        userName: userName || 'Pengguna Iqro',
-        levelTitle: currentAyah ? `${currentAyah.surahName} (${currentAyah.numberInSurah})` : 'Setoran Hafalan',
+        userName: userName || t('defaultIqroUser' as TranslationKeys),
+        levelTitle: currentAyah ? `${currentAyah.surahName} (${currentAyah.numberInSurah})` : t('setoranBerhadiahTitle' as TranslationKeys),
         score: score !== null ? score : 0,
         badge: badge,
         date: new Date().toISOString(),
@@ -391,7 +390,7 @@ const SetoranBerhadiah: React.FC = () => {
                             >
                                 {ayahsForQuiz.map((ayah, index) => (
                                     <option key={ayah.number} value={index}>
-                                        Ayat {ayah.numberInSurah} - {ayah.text.substring(0, 50)}...
+                                        {t('ayah' as TranslationKeys)} {ayah.numberInSurah} - {ayah.text.substring(0, 50)}...
                                     </option>
                                 ))}
                             </select>
