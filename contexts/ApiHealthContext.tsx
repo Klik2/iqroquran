@@ -17,17 +17,13 @@ export const ApiHealthProvider: React.FC<{ children: ReactNode }> = ({ children 
   const retryTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const checkApiStatus = useCallback(async () => {
-    // In a real scenario, this would be a lightweight endpoint on your backend
-    // that pings the external API (TTSPro/Gemini) and returns its status.
-    // For this frontend-only app, we'll simulate.
     console.log("Checking Vocal Studio API health...");
     try {
-      // Simulate a successful ping most of the time
-      // Or, a real ping to a health check endpoint if one existed on ttspro.vercel.app
-      const response = await fetch('https://ttspro.vercel.app/api/health-check', { method: 'HEAD' });
+      const response = await fetch('/api/health');
       if (response.ok) {
-        console.log("Vocal Studio API is healthy.");
-        setIsVocalStudioApiHealthy(true);
+        const data = await response.json().catch(() => ({}));
+        const isHealthy = data.status === 'ok' && data.geminiConfigured !== false;
+        setIsVocalStudioApiHealthy(isHealthy);
       } else {
         console.warn(`Vocal Studio API health check failed with status: ${response.status}`);
         setIsVocalStudioApiHealthy(false);

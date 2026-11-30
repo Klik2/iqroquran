@@ -1,117 +1,274 @@
-
 import React, { createContext, useState, useContext, useEffect, ReactNode, useCallback } from 'react';
 import { idStrings } from '../locales/id';
+import { enStrings } from '../locales/en';
 import { translateTexts } from '../services/geminiService';
 
 export const languages = [
-    { code: 'id', name: 'Indonesia' },
-    { code: 'en', name: 'English' },
-    { code: 'ar', name: 'Arabic (العربية)' },
-    { code: 'ru', name: 'Russian (Русский)' },
-    { code: 'de', name: 'German (Deutsch)' },
-    { code: 'fr', name: 'French (Français)' },
-    { code: 'es', name: 'Spanish (Español)' },
-    { code: 'nl', name: 'Dutch (Nederlands)' },
-    { code: 'tr', name: 'Turkish (Türkçe)' },
-    { code: 'it', name: 'Italian (Italiano)' },
-    { code: 'sv', name: 'Swedish (Svenska)' },
-    { code: 'pl', name: 'Polish (Polski)' },
-    { code: 'pt', name: 'Portuguese (Português)' },
-    { code: 'zh', name: 'Chinese (中文)' },
-    { code: 'ja', name: 'Japanese (日本語)' },
-    { code: 'ko', name: 'Korean (한국어)' },
-    { code: 'hi', name: 'Hindi (हिन्दी)' },
-    { code: 'ms', name: 'Malay (Bahasa Melayu)' },
-    { code: 'fil', name: 'Filipino' },
-    { code: 'ur', name: 'Urdu (اردو)' },
-    { code: 'th', name: 'Thai (ไทย)' },
-    { code: 'vi', 'name': 'Vietnamese (Tiếng Việt)' },
-    { code: 'fa', name: 'Persian (فارسی)' },
-    { code: 'ku', name: 'Kurdish (Kurdî)' },
-    { code: 'uz', name: 'Uzbek (Oʻzbekcha)' },
+  { code: 'en', name: 'English' },
+  { code: 'id', name: 'Indonesia' },
+  { code: 'ar', name: 'Arabic (العربية)' },
+  { code: 'ru', name: 'Russian (Русский)' },
+  { code: 'de', name: 'German (Deutsch)' },
+  { code: 'fr', name: 'French (Français)' },
+  { code: 'es', name: 'Spanish (Español)' },
+  { code: 'nl', name: 'Dutch (Nederlands)' },
+  { code: 'tr', name: 'Turkish (Türkçe)' },
+  { code: 'it', name: 'Italian (Italiano)' },
+  { code: 'sv', name: 'Swedish (Svenska)' },
+  { code: 'pl', name: 'Polish (Polski)' },
+  { code: 'pt', name: 'Portuguese (Português)' },
+  { code: 'zh', name: 'Chinese (中文)' },
+  { code: 'ja', name: 'Japanese (日本語)' },
+  { code: 'ko', name: 'Korean (한국어)' },
+  { code: 'hi', name: 'Hindi (हिन्दी)' },
+  { code: 'ms', name: 'Malay (Bahasa Melayu)' },
+  { code: 'fil', name: 'Filipino' },
+  { code: 'ur', name: 'Urdu (اردو)' },
+  { code: 'th', name: 'Thai (ไทย)' },
+  { code: 'vi', name: 'Vietnamese (Tiếng Việt)' },
+  { code: 'fa', name: 'Persian (فارسی)' },
+  { code: 'ku', name: 'Kurdish (Kurdî)' },
+  { code: 'uz', name: 'Uzbek (Oʻzbekcha)' },
 ];
 
 type LanguageCode = typeof languages[number]['code'];
-// Define TranslationKeys here, where idStrings is used
 export type TranslationKeys = keyof typeof idStrings;
 type Translations = Record<TranslationKeys, string>;
 
 interface LanguageContextType {
   currentLanguage: LanguageCode;
   translations: Translations;
-  changeLanguage: (langCode: LanguageCode) => void;
+  changeLanguage: (langCode: LanguageCode) => Promise<void>;
   isLoading: boolean;
-  // FIX: Updated `t` function signature to accept an optional options object for interpolation
+  translationError: string | null;
   t: (key: TranslationKeys, options?: Record<string, string | number>) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+const PER_LANG_CACHE_PREFIX = 'iqro_lang_cache_v2_';
+const EXPLICIT_LANG_FLAG = 'iqro_lang_explicit_v2';
+
+function getInitialLanguageCode(): LanguageCode {
+  try {
+    const hasExplicit = localStorage.getItem(EXPLICIT_LANG_FLAG) === 'true';
+    const saved = localStorage.getItem('appLanguage');
+    if (hasExplicit && saved && languages.some((l) => l.code === saved)) {
+      return saved;
+    }
+  } catch {
+    // ignore storage read errors
+  }
+  // Defined default language is English ('en')
+  return 'en';
+}
+
+function readLanguageCache(langCode: LanguageCode): Partial<Translations> | null {
+  if (langCode === 'id') return idStrings;
+
+  let stored: Partial<Translations> | null = null;
+  try {
+    const rawPerLang = localStorage.getItem(`${PER_LANG_CACHE_PREFIX}${langCode}`);
+    if (rawPerLang) {
+      const parsed = JSON.parse(rawPerLang);
+      if (parsed && typeof parsed === 'object') {
+        stored = parsed;
+      }
+    }
+  } catch {
+    // Ignore corrupt per-language cache
+  }
+
+  if (!stored) {
+    try {
+      const rawLegacy = localStorage.getItem('translationCache');
+      if (rawLegacy) {
+        const parsedLegacy = JSON.parse(rawLegacy);
+        if (parsedLegacy && typeof parsedLegacy === 'object' && parsedLegacy[langCode]) {
+          stored = parsedLegacy[langCode];
+        }
+      }
+    } catch {
+      // Ignore corrupt legacy cache
+    }
+  }
+
+  if (langCode === 'en') {
+    return { ...(stored || {}), ...enStrings };
+  }
+  return stored;
+}
+
+function writeLanguageCache(langCode: LanguageCode, data: Partial<Translations>): void {
+  if (langCode === 'id') return;
+  try {
+    localStorage.setItem(`${PER_LANG_CACHE_PREFIX}${langCode}`, JSON.stringify(data));
+  } catch {
+    try {
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && (k.startsWith(PER_LANG_CACHE_PREFIX) || k === 'translationCache')) {
+          if (k !== `${PER_LANG_CACHE_PREFIX}${langCode}`) {
+            localStorage.removeItem(k);
+          }
+        }
+      }
+      localStorage.setItem(`${PER_LANG_CACHE_PREFIX}${langCode}`, JSON.stringify(data));
+    } catch {
+      // Ignore storage quota errors cleanly
+    }
+  }
+}
 
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [currentLanguage, setCurrentLanguage] = useState<LanguageCode>(() => {
-    return (localStorage.getItem('appLanguage') as LanguageCode) || 'id';
+  const [currentLanguage, setCurrentLanguage] = useState<LanguageCode>(() => getInitialLanguageCode());
+  const [translations, setTranslations] = useState<Translations>(() => {
+    const initialLang = getInitialLanguageCode();
+    if (initialLang === 'id') return idStrings;
+    const cached = readLanguageCache(initialLang);
+    return cached ? ({ ...idStrings, ...cached } as Translations) : ({ ...idStrings, ...enStrings } as Translations);
   });
-  const [translations, setTranslations] = useState<Translations>(idStrings);
   const [isLoading, setIsLoading] = useState(false);
-  const [translationCache, setTranslationCache] = useState<Record<LanguageCode, Translations>>(() => {
-    const savedCache = localStorage.getItem('translationCache');
-    return savedCache ? JSON.parse(savedCache) : { 'id': idStrings };
-  });
+  const [translationError, setTranslationError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (translationCache[currentLanguage]) {
-      setTranslations(translationCache[currentLanguage]);
-    }
-  }, [currentLanguage, translationCache]);
+    document.documentElement.lang = currentLanguage;
+  }, [currentLanguage]);
 
-  const changeLanguage = useCallback(async (langCode: LanguageCode) => {
-    if (langCode === currentLanguage) return;
+  const translateAndApply = useCallback(
+    async (
+      langCode: LanguageCode,
+      { background = false, explicit = false }: { background?: boolean; explicit?: boolean } = {}
+    ) => {
+      setTranslationError(null);
 
-    if (translationCache[langCode]) {
-        setCurrentLanguage(langCode);
-        localStorage.setItem('appLanguage', langCode);
+      if (explicit) {
+        try {
+          localStorage.setItem(EXPLICIT_LANG_FLAG, 'true');
+          localStorage.setItem('appLanguage', langCode);
+        } catch {
+          // ignore storage errors
+        }
+      }
+
+      if (langCode === 'id') {
+        setTranslations(idStrings);
+        setCurrentLanguage('id');
         return;
-    }
+      }
 
-    setIsLoading(true);
-    try {
-        const languageName = languages.find(l => l.code === langCode)?.name || langCode;
-        const newTranslations = await translateTexts(idStrings, languageName);
-        
-        // Validate if Gemini returned a proper object
-        if (Object.keys(newTranslations).length < Object.keys(idStrings).length) {
-            throw new Error("Translation did not return all keys.");
+      const cached = readLanguageCache(langCode) || {};
+      const allKeys = Object.keys(idStrings) as TranslationKeys[];
+      const missingEntries: Record<string, string> = {};
+
+      for (const key of allKeys) {
+        const cachedValue = cached[key];
+        if (typeof cachedValue !== 'string' || cachedValue.trim().length === 0) {
+          missingEntries[key] = idStrings[key];
+        }
+      }
+
+      // Immediately apply static/cached strings (especially instant English 'enStrings')
+      if (Object.keys(cached).length > 0) {
+        setTranslations({ ...idStrings, ...cached } as Translations);
+        if (langCode === 'en') {
+          setCurrentLanguage('en');
+        }
+      }
+
+      if (Object.keys(missingEntries).length === 0) {
+        setTranslations({ ...idStrings, ...cached } as Translations);
+        setCurrentLanguage(langCode);
+        return;
+      }
+
+      const showSpinner = !background && langCode !== 'en';
+      if (showSpinner) {
+        setIsLoading(true);
+      }
+
+      try {
+        const languageName = languages.find((l) => l.code === langCode)?.name || langCode;
+        const deltaTranslations = await translateTexts(missingEntries, languageName);
+
+        if (!deltaTranslations || Object.keys(deltaTranslations).length === 0) {
+          throw new Error('Translation returned no keys.');
         }
 
-        const updatedCache = { ...translationCache, [langCode]: newTranslations as Translations };
-        setTranslationCache(updatedCache);
-        localStorage.setItem('translationCache', JSON.stringify(updatedCache));
-        
-        setTranslations(newTranslations as Translations);
+        const mergedRaw: Partial<Translations> = {
+          ...cached,
+          ...deltaTranslations,
+          ...(langCode === 'en' ? enStrings : {}),
+        };
+        writeLanguageCache(langCode, mergedRaw);
+
+        const fullTranslations: Translations = {
+          ...idStrings,
+          ...mergedRaw,
+        } as Translations;
+
+        setTranslations(fullTranslations);
         setCurrentLanguage(langCode);
-        localStorage.setItem('appLanguage', langCode);
-    } catch (error) {
-        console.error("Failed to translate:", error);
-        alert(`Failed to switch language to ${langCode}. Please try again.`);
-    } finally {
-        setIsLoading(false);
+        if (explicit) {
+          localStorage.setItem('appLanguage', langCode);
+        }
+      } catch (error: any) {
+        console.error('Failed to translate:', error);
+        if (showSpinner) {
+          setTranslationError(
+            error?.message || `Failed to switch language to ${langCode}. Please try again.`
+          );
+        }
+      } finally {
+        if (showSpinner) {
+          setIsLoading(false);
+        }
+      }
+    },
+    []
+  );
+
+  // On mount, if active language is non-'id' and has missing keys, fill them silently in background
+  useEffect(() => {
+    if (currentLanguage !== 'id') {
+      const cached = readLanguageCache(currentLanguage) || {};
+      const hasMissing = (Object.keys(idStrings) as TranslationKeys[]).some(
+        (key) => typeof cached[key] !== 'string' || cached[key]!.trim().length === 0
+      );
+      if (hasMissing) {
+        void translateAndApply(currentLanguage, { background: true, explicit: false });
+      }
     }
-  }, [currentLanguage, translationCache]);
-  
-  // FIX: Updated `t` function implementation to handle the options object for interpolation
-  const t = useCallback((key: TranslationKeys, options?: Record<string, string | number>): string => {
-      let text = translations[key] || idStrings[key];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const changeLanguage = useCallback(
+    async (langCode: LanguageCode) => {
+      await translateAndApply(langCode, { background: false, explicit: true });
+    },
+    [translateAndApply]
+  );
+
+  const t = useCallback(
+    (key: TranslationKeys, options?: Record<string, string | number>): string => {
+      let text =
+        translations[key] ??
+        (currentLanguage === 'en' ? enStrings[key] : undefined) ??
+        idStrings[key] ??
+        String(key);
       if (options) {
-          for (const optKey in options) {
-              // Replace placeholders like {{optKey}} with the actual value
-              text = text.replace(new RegExp(`{{${optKey}}}`, 'g'), String(options[optKey]));
-          }
+        for (const optKey in options) {
+          text = text.replace(new RegExp(`{{${optKey}}}`, 'g'), String(options[optKey]));
+        }
       }
       return text;
-  }, [translations]);
+    },
+    [currentLanguage, translations]
+  );
 
   return (
-    <LanguageContext.Provider value={{ currentLanguage, translations, changeLanguage, isLoading, t }}>
+    <LanguageContext.Provider
+      value={{ currentLanguage, translations, changeLanguage, isLoading, translationError, t }}
+    >
       {children}
     </LanguageContext.Provider>
   );

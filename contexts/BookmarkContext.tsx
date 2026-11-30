@@ -1,6 +1,7 @@
 
 import React, { createContext, useState, useContext, useEffect, ReactNode } from 'react';
 import { Ayah, Surah } from '../types';
+import { triggerHaptic } from '../utils/haptics';
 
 export interface BookmarkedAyah extends Ayah {
   surahNumber: number;
@@ -33,7 +34,13 @@ export const BookmarkProvider: React.FC<{ children: ReactNode }> = ({ children }
 
   const saveBookmarks = (updatedBookmarks: BookmarkedAyah[]) => {
     setBookmarks(updatedBookmarks);
-    localStorage.setItem('quran_bookmarks', JSON.stringify(updatedBookmarks));
+    try {
+      localStorage.setItem('quran_bookmarks', JSON.stringify(updatedBookmarks));
+      localStorage.setItem('iqro_last_sync_at', new Date().toISOString());
+      window.dispatchEvent(new Event('iqro-sync-updated'));
+    } catch {
+      // Ignore storage errors
+    }
   };
 
   const addBookmark = (ayah: Ayah, surah: Surah) => {
@@ -45,6 +52,7 @@ export const BookmarkProvider: React.FC<{ children: ReactNode }> = ({ children }
     };
     const updatedBookmarks = [...bookmarks, newBookmark].sort((a,b) => a.number - b.number);
     saveBookmarks(updatedBookmarks);
+    triggerHaptic('success');
   };
 
   const removeBookmark = (ayahNumberInQuran: number) => {
