@@ -102,14 +102,14 @@ const DoaModule: React.FC = () => { // Removed t prop, will use useTranslation h
               className={`px-4 py-2 rounded-xl font-extrabold text-xs uppercase transition-all min-h-[44px] min-w-[44px] ${showLatin ? 'bg-gold-dark text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}`}
               aria-label={showLatin ? t('hideLatin' as TranslationKeys) : t('showLatin' as TranslationKeys)}
             >
-              Latin: {showLatin ? 'ON' : 'OFF'}
+              {t('latin' as TranslationKeys)}: {showLatin ? t('onLabel' as TranslationKeys) : t('offLabel' as TranslationKeys)}
             </button>
             <button 
               onClick={() => setShowTranslation(!showTranslation)}
               className={`px-4 py-2 rounded-xl font-extrabold text-xs uppercase transition-all min-h-[44px] min-w-[44px] ${showTranslation ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}`}
               aria-label={showTranslation ? t('hideTranslation' as TranslationKeys) : t('showTranslation' as TranslationKeys)}
             >
-              Terjemahan: {showTranslation ? 'ON' : 'OFF'}
+              {t('translation' as TranslationKeys)}: {showTranslation ? t('onLabel' as TranslationKeys) : t('offLabel' as TranslationKeys)}
             </button>
         </div>
       </div>
@@ -176,7 +176,7 @@ const DoaModule: React.FC = () => { // Removed t prop, will use useTranslation h
           ))
         ) : (
           <div className="text-center py-20 text-gray-500 dark:text-gray-400">
-            <p>Tidak ada doa yang ditemukan.</p>
+            <p>{t('noDoaFound' as TranslationKeys)}</p>
           </div>
         )}
       </div>
