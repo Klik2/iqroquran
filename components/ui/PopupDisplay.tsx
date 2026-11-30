@@ -28,7 +28,7 @@ const PopupDisplay: React.FC = () => {
                         </ul>
                     ) : (
                         <p className="text-sm text-gray-500 dark:text-gray-400">
-                            (Belum ada nama yang ditambahkan. Tambahkan di menu 'Doa Keluarga'.)
+                            {t('familyPrayerEmptyHint' as TranslationKeys)}
                         </p>
                     )}
                 </div>
@@ -36,7 +36,7 @@ const PopupDisplay: React.FC = () => {
              <Link 
                 to="/doa-keluarga" 
                 className="absolute bottom-4 right-4 bg-emerald-dark text-white p-3 rounded-full shadow-lg hover:bg-opacity-80 active:scale-90 transition-transform"
-                aria-label="Ubah daftar nama doa keluarga"
+                aria-label={t('editFamilyPrayerList' as TranslationKeys)}
             >
                 <Edit2 size={20} />
             </Link>

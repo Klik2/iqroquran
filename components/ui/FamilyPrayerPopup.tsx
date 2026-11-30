@@ -27,19 +27,18 @@ const FamilyPrayerPopup: React.FC<FamilyPrayerPopupProps> = ({ onClose }) => {
                 <button 
                     onClick={onClose} 
                     className="absolute top-3 right-3 p-1.5 text-gray-500 hover:text-gray-800 dark:hover:text-white rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition"
-                    aria-label="Tutup"
+                    aria-label={t('close' as TranslationKeys)}
                 >
                     <X size={20} />
                 </button>
                 <div className="text-center space-y-4">
                     <div className="text-xs text-gray-600 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700 pb-3 mb-3">
                         <p className="italic">
-                            “Barang siapa yang membaca satu huruf dari kitab Allah, maka baginya satu kebaikan. Satu kebaikan itu dibalas dengan sepuluh kali lipatnya... aliif itu satu huruf, laam itu satu huruf, dan miim itu satu huruf.”
+                            {t('familyPrayerHadithQuote' as TranslationKeys)}
                         </p>
-                        <p className="font-semibold mt-1">(HR. Tirmidzi, no. 2910)</p>
+                        <p className="font-semibold mt-1">{t('familyPrayerHadithSource' as TranslationKeys)}</p>
                     </div>
 
-                    {/* FIX: Use TranslationKeys type for t() calls */}
                     <p className="text-sm text-gray-600 dark:text-gray-400 italic">
                        "{t('popupIntro' as TranslationKeys)}"
                     </p>
@@ -51,7 +50,7 @@ const FamilyPrayerPopup: React.FC<FamilyPrayerPopupProps> = ({ onClose }) => {
                         </ul>
                     </div>
                     <p className="text-xs text-gray-500 dark:text-gray-400">
-                        Anda dapat mengubah daftar ini di halaman <Link to="/doa-keluarga" onClick={onClose} className="text-emerald-dark dark:text-emerald-light font-semibold hover:underline">Doa Keluarga</Link>.
+                        {t('familyPrayerEditHint' as TranslationKeys)} <Link to="/doa-keluarga" onClick={onClose} className="text-emerald-dark dark:text-emerald-light font-semibold hover:underline">{t('familyPrayer' as TranslationKeys)}</Link>.
                     </p>
                 </div>
             </div>
