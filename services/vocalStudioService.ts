@@ -1,9 +1,3 @@
-
-import { GoogleGenAI } from "@google/genai";
-import { encodeAudio, decodeAudioData, decodeAudio } from './geminiService'; // Reusing audio utils
-
-const TTSPRO_API_URL = 'https://ttspro.vercel.app/api/analyze-recitation';
-
 export interface RecitationAnalysisRequest {
     audioBase64: string; // Base64 encoded audio from user
     mimeType: string;    // e.g., 'audio/webm', 'audio/wav', 'audio/pcm;rate=16000'
@@ -19,40 +13,44 @@ export interface RecitationAnalysisResponse {
 }
 
 /**
- * Mengirim rekaman audio pengguna ke Vocal Studio TTSPro API untuk analisis.
- * Menggunakan Gemini API secara internal di sisi server TTSPro untuk memberikan feedback.
+ * Mengirim rekaman audio pengguna ke endpoint server untuk analisis bacaan Al-Quran dengan Gemini.
  *
  * @param request Objek yang berisi audioBase64, mimeType, dan opsi lainnya.
- * @returns Promise yang resolve dengan RecitationAnalysisResponse atau reject dengan Error.
+ * @returns Promise yang resolve dengan RecitationAnalysisResponse.
  */
 export const analyzeRecitation = async (
     request: RecitationAnalysisRequest
 ): Promise<RecitationAnalysisResponse> => {
     try {
-        if (!process.env.API_KEY) {
-            throw new Error("API_KEY is not configured for Vocal Studio Service.");
-        }
-
-        const response = await fetch(TTSPRO_API_URL, {
+        const response = await fetch('/api/gemini/analyze-recitation', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${process.env.API_KEY}`, // API Key dari environment variable
             },
             body: JSON.stringify(request),
         });
 
+        const rawText = await response.text();
+        const trimmed = rawText.trim();
+
         if (!response.ok) {
-            let errorData;
-            try {
-                errorData = await response.json();
-            } catch (e) {
-                errorData = { message: response.statusText };
+            let errorMessage = response.statusText || `HTTP ${response.status}`;
+            if (trimmed && !trimmed.startsWith('<')) {
+                try {
+                    const errorData = JSON.parse(trimmed);
+                    errorMessage = errorData.error || errorData.message || errorMessage;
+                } catch {
+                    errorMessage = trimmed.slice(0, 120);
+                }
             }
-            throw new Error(`TTSPro API Error: ${response.status} - ${errorData.message || JSON.stringify(errorData)}`);
+            throw new Error(`API Error: ${response.status} - ${errorMessage}`);
         }
 
-        const data: RecitationAnalysisResponse = await response.json();
+        if (!trimmed || trimmed.startsWith('<')) {
+            throw new Error('Server returned an unexpected HTML/empty response.');
+        }
+
+        const data: RecitationAnalysisResponse = JSON.parse(trimmed);
         return data;
 
     } catch (error: any) {
@@ -64,7 +62,7 @@ export const analyzeRecitation = async (
     }
 };
 
-// Function for client-side audio processing (if needed for direct Gemini integration later)
+// Function for client-side audio processing
 export const processAudioForGemini = async (audioBlob: Blob): Promise<string> => {
     return new Promise((resolve, reject) => {
         const reader = new FileReader();

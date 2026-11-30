@@ -86,6 +86,45 @@ export const fetchDailyAyah = async () => {
   return handleResponse(response);
 };
 
+export interface RandomAyahResult {
+  number: number;
+  numberInSurah: number;
+  arabic: string;
+  translationId: string;
+  translationEn: string;
+  surahNumber: number;
+  surahName: string;
+  surahEnglishName: string;
+  surahEnglishTranslation: string;
+}
+
+export const fetchRandomAyah = async (specificAyahNumber?: number): Promise<RandomAyahResult> => {
+  const ayahNumber = specificAyahNumber ?? Math.floor(Math.random() * 6236) + 1;
+  const response = await fetchWithRetry(
+    `${BASE_URL}/ayah/${ayahNumber}/editions/quran-uthmani,id.indonesian,en.sahih`
+  );
+  const editions = await handleResponse(response);
+  const arabicEd = editions?.[0];
+  const idEd = editions?.[1];
+  const enEd = editions?.[2];
+
+  if (!arabicEd || !arabicEd.text) {
+    throw new Error('Failed to parse random ayah response.');
+  }
+
+  return {
+    number: arabicEd.number,
+    numberInSurah: arabicEd.numberInSurah,
+    arabic: arabicEd.text,
+    translationId: idEd?.text || enEd?.text || '',
+    translationEn: enEd?.text || idEd?.text || '',
+    surahNumber: arabicEd.surah?.number || 1,
+    surahName: arabicEd.surah?.name || '',
+    surahEnglishName: arabicEd.surah?.englishName || '',
+    surahEnglishTranslation: arabicEd.surah?.englishNameTranslation || '',
+  };
+};
+
 export const fetchSurah = async (surahNumber: number): Promise<SurahDetail> => {
     const editionsToFetch = ['quran-uthmani', 'en.sahih', 'en.transliteration', 'ar.alafasy'];
     const fetchedEditions = await Promise.all(editionsToFetch.map(async (editionIdentifier) => {
