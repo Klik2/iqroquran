@@ -1,8 +1,6 @@
 import type { PiAuthResult, PiPaymentDTO } from '../types/pi';
 import type { TranslationKeys } from '../contexts/LanguageContext';
 
-export const PI_APP_PINET_URL = 'https://iqraquran3591.pinet.com';
-export const PI_APP_DEEP_LINK = 'pi://iqraquran3591.pinet.com';
 export const PI_REGISTER_URL = 'https://minepi.com/TR5758';
 const PI_APP_STUDIO_LOGIN_URL =
   'https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login';
@@ -41,111 +39,10 @@ export class PiAuthError extends Error {
 }
 
 let sdkInitPromise: Promise<void> | null = null;
+let paymentsScopeGranted = false;
 
 export function isPiSdkAvailable(): boolean {
   return typeof window !== 'undefined' && Boolean(window.Pi);
-}
-
-/**
- * Detect whether the app is currently running inside Pi Browser or Pi Sandbox.
- * Regular external browsers (Chrome, Safari, Edge, AI Studio Preview) return false.
- */
-const PI_SANDBOX_CTX_KEY = 'iqro_pi_sandbox_ctx';
-
-export function isPiBrowserOrSandbox(): boolean {
-  if (typeof window === 'undefined') return false;
-
-  const ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '';
-  if (/PiBrowser|Pi\s?Network/i.test(ua)) {
-    return true;
-  }
-
-  const host = window.location.hostname.toLowerCase();
-  if (host.endsWith('.pinet.com') || host.endsWith('.minepi.com')) {
-    return true;
-  }
-
-  const ref = typeof document !== 'undefined' ? (document.referrer || '').toLowerCase() : '';
-  if (ref.includes('minepi.com') || ref.includes('pinet.com')) {
-    try {
-      sessionStorage.setItem(PI_SANDBOX_CTX_KEY, 'true');
-    } catch {
-      // ignore storage errors
-    }
-    return true;
-  }
-
-  try {
-    const ancestors = (window.location as unknown as { ancestorOrigins?: DOMStringList }).ancestorOrigins;
-    if (ancestors) {
-      for (let i = 0; i < ancestors.length; i++) {
-        const origin = ancestors[i].toLowerCase();
-        if (origin.includes('minepi.com') || origin.includes('pinet.com')) {
-          try {
-            sessionStorage.setItem(PI_SANDBOX_CTX_KEY, 'true');
-          } catch {
-            // ignore storage errors
-          }
-          return true;
-        }
-      }
-    }
-  } catch {
-    // ignore cross-origin ancestor inspection errors
-  }
-
-  try {
-    if (window.self !== window.top && sessionStorage.getItem(PI_SANDBOX_CTX_KEY) === 'true') {
-      return true;
-    }
-  } catch {
-    // ignore storage errors
-  }
-
-  return false;
-}
-
-export function isMobileUserAgent(): boolean {
-  if (typeof navigator === 'undefined') return false;
-  return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-}
-
-/**
- * Redirects external-browser users to Pi Browser / Pi Sign-In gateway for IQRO Quran.
- */
-export function redirectToPiBrowserApp(): void {
-  if (typeof window === 'undefined') return;
-
-  if (isMobileUserAgent()) {
-    // Attempt native Pi Browser deep-link, then fall back to PiNet gateway URL
-    try {
-      window.location.href = PI_APP_DEEP_LINK;
-    } catch {
-      // ignore deep link scheme error
-    }
-    window.setTimeout(() => {
-      try {
-        if (window.top && window.top !== window.self) {
-          window.top.location.href = PI_APP_PINET_URL;
-          return;
-        }
-      } catch {
-        // Cross-origin iframe blocked top navigation; fall back to current frame
-      }
-      window.location.assign(PI_APP_PINET_URL);
-    }, 650);
-    return;
-  }
-
-  try {
-    if (window.top && window.top !== window.self) {
-      window.top.location.href = PI_APP_PINET_URL;
-      return;
-    }
-  } catch {
-    // Cross-origin iframe blocked top navigation; fall back to current frame
-  }
-  window.location.assign(PI_APP_PINET_URL);
 }
 
 export async function ensurePiSdkInitialized(): Promise<void> {
@@ -200,10 +97,10 @@ export async function authenticateWithPiSdk(
 
   let authResult: PiAuthResult;
   try {
-    // Step 1: Sign the user in in the browser, requesting username + payments scopes.
+    // Step 1: Sign the user in in the browser using ["username"].
     // Keep ONLY accessToken; ignore browser-supplied uid and username.
     authResult = await window.Pi.authenticate(
-      ['username', 'payments'],
+      ['username'],
       (incompletePayment: PiPaymentDTO) => {
         void reportIncompletePaymentToServer(incompletePayment, bearerTokenForIncomplete);
       }
@@ -220,7 +117,7 @@ export async function authenticateWithPiSdk(
     throw new PiAuthError('piErrTokenMissing');
   }
 
-  // Step 2: Exchange accessToken strictly server-side via Express API.
+  // Step 2: Exchange accessToken strictly once per sign-in (server-side via Express, or static fallback if backend routes do not exist).
   let res: Response;
   try {
     res = await fetch('/api/pi/auth/login', {
@@ -241,7 +138,7 @@ export async function authenticateWithPiSdk(
   const isBackendMissing =
     res.status === 404 || res.status === 405 || !contentType.includes('application/json');
 
-  // If deployed on a static-only host without Express (/api/*), fall back to single browser-side App Studio exchange
+  // If deployed on a static-only host without Express (/api/*), perform the single App Studio exchange directly
   if (isBackendMissing) {
     try {
       const staticRes = await fetch(PI_APP_STUDIO_LOGIN_URL, {
@@ -257,11 +154,15 @@ export async function authenticateWithPiSdk(
       const sessionToken = staticData?.sessionToken || staticData?.token;
 
       if (!staticRes.ok || !uid || !username || !sessionToken) {
-        throw new PiAuthError('piErrServerVerifyFailed');
+        throw new PiAuthError(
+          'piErrServerVerifyFailed',
+          staticData?.error || staticData?.message
+        );
       }
 
       return {
         token: sessionToken,
+        sessionToken,
         authType: 'pi',
         user: { uid, username },
       };
@@ -324,6 +225,7 @@ export async function fetchPiSessionMe(
 }
 
 export async function logoutPiServerSession(bearerToken?: string | null): Promise<void> {
+  paymentsScopeGranted = false;
   const headers: Record<string, string> = {};
   if (bearerToken) {
     headers.Authorization = `Bearer ${bearerToken}`;
@@ -365,6 +267,16 @@ export async function startPiDonationPayment(
 
   if (!window.Pi) {
     throw new PiAuthError('piErrSdkUnavailable');
+  }
+
+  if (!paymentsScopeGranted) {
+    await window.Pi.authenticate(
+      ['username', 'payments'],
+      (incompletePayment: PiPaymentDTO) => {
+        void reportIncompletePaymentToServer(incompletePayment, bearerToken);
+      }
+    );
+    paymentsScopeGranted = true;
   }
 
   const authHeaders: Record<string, string> = {
