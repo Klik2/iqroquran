@@ -1034,4 +1034,10 @@ export const viStrings: Record<TranslationKeys, string> = {
   tajwidRule3Exp: "Ikhfa' (إِخْفَاء) nghĩa là 'ẩn nhẹ'. Trước 15 chữ còn lại, đọc dịu giữa Izhar và Idgham kèm ngân mũi.",
   tajwidRule4Name: "Mad Thobi'i (Tự nhiên)",
   tajwidRule4Exp: "Mad (مَدّ) nghĩa là 'kéo dài'. Kéo 2 nhịp khi Fathah gặp Alif (ا), Kasrah gặp Ya Sukun (يْ) hoặc Dhammah gặp Wawu Sukun (وْ).",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "Ủng hộ WebApp IQRO Quran",
+  dashboardDonationBannerTitle: "Quyên góp phát triển WebApps IQRO Quran",
+  dashboardDonationBannerDesc: "Hãy giúp duy trì IQRO Quran Digital miễn phí, không quảng cáo và không ngừng phát triển cho học viên, giáo viên và gia đình trên toàn thế giới qua quyên góp Pi coin.",
+  dashboardDonationBannerCta: "Quyên góp ngay",
 };

@@ -1034,4 +1034,10 @@ export const uzStrings: Record<TranslationKeys, string> = {
   tajwidRule3Exp: "Ikhfa' (إِخْفَاء) 'yashirish' demakdir. Qolgan 15 harf oldida Izhar va Idgham o'rtasida g'unna bilan yumshoq o'qiladi.",
   tajwidRule4Name: "Mad Thobi'i (Tabiiy)",
   tajwidRule4Exp: "Mad (مَدّ) 'cho'zish' demakdir. Fathah + Alif (ا), Kasrah + Ya Sukun (يْ) yoki Dhammah + Wawu Sukun (وْ) kelganda 2 zarb cho'ziladi.",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "IQRO Quran WebApp-ni qoʻllab-quvvatlang",
+  dashboardDonationBannerTitle: "IQRO Quran WebApps rivoji uchun xayriya",
+  dashboardDonationBannerDesc: "Pi tangalari xayriyasi orqali butun dunyodagi oʻquvchilar, ustozlar va oilalar uchun IQRO Quran Digital-ni bepul, reklamasiz va doimiy rivojlanib borishiga yordam bering.",
+  dashboardDonationBannerCta: "Hozir xayriya qilish",
 };

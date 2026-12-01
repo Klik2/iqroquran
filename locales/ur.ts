@@ -1034,4 +1034,10 @@ export const urStrings: Record<TranslationKeys, string> = {
   tajwidRule3Exp: "Ikhfa' (إِخْفَاء) کا معنی 'چھپانا' ہے۔ جب Nun Sukun یا Tanwin باقی 15 حروف میں سے کسی سے ملے تو اسے Izhar اور Idgham کے درمیان نرمی اور غنہ کے ساتھ پڑھا جاتا ہے۔",
   tajwidRule4Name: "Mad Thobi'i (قدرتی)",
   tajwidRule4Exp: "Mad (مَدّ) کا معنی 'لمبا کرنا' ہے۔ Mad Thobi'i حرکت کو 2 حرکت تک کھینچتا ہے، جو Fathah کے بعد Alif (ا)، Kasrah کے بعد Ya Sukun (يْ)، یا Dhammah کے بعد Wawu Sukun (وْ) آنے پر ہوتا ہے۔",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "IQRO Quran ویب ایپ کی معاونت کریں",
+  dashboardDonationBannerTitle: "IQRO Quran WebApps کی ترقی کے لیے عطیہ",
+  dashboardDonationBannerDesc: "پائی (Pi) کوائن عطیات کے ذریعے دنیا بھر کے طلبہ، اساتذہ اور خاندانوں کے لیے IQRO Quran Digital کو مفت، اشتہارات سے پاک اور مسلسل بہتر بنانے میں مدد کریں۔",
+  dashboardDonationBannerCta: "ابھی عطیہ دیں",
 };

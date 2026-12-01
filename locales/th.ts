@@ -1034,4 +1034,10 @@ export const thStrings: Record<TranslationKeys, string> = {
   tajwidRule3Exp: "Ikhfa' (إِخْفَاء) หมายถึง 'การซ่อนหรืออำพรางเสียง' เมื่อ Nun Sukun หรือ Tanwin พบกับอักษรที่เหลืออีก 15 ตัว ให้ออกเสียงนุ่มนวลกึ่งกลางระหว่าง Izhar กับ Idgham พร้อมเสียงหน่วงจมูก",
   tajwidRule4Name: "Mad Thobi'i (ธรรมชาติ)",
   tajwidRule4Exp: "Mad (مَدّ) หมายถึง 'การยืดเสียง' Mad Thobi'i ยืดเสียงสระเป็น 2 จังหวะ เกิดขึ้นเมื่อ Fathah ตามด้วย Alif (ا), Kasrah ตามด้วย Ya Sukun (يْ) หรือ Dhammah ตามด้วย Wawu Sukun (وْ)",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "สนับสนุนเว็บแอป IQRO Quran",
+  dashboardDonationBannerTitle: "ร่วมบริจาคเพื่อพัฒนา WebApps IQRO Quran",
+  dashboardDonationBannerDesc: "ร่วมช่วยให้ IQRO Quran Digital ยังคงใช้งานได้ฟรี ไม่มีโฆษณา และพัฒนาอย่างต่อเนื่องสำหรับผู้เรียน ครู และครอบครัวทั่วโลกผ่านการบริจาคเหรียญ Pi",
+  dashboardDonationBannerCta: "บริจาคตอนนี้",
 };

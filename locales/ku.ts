@@ -1034,4 +1034,10 @@ export const kuStrings: Record<TranslationKeys, string> = {
   tajwidRule3Exp: "Ikhfa' (إِخْفَاء) tê wateya 'veşartin'. Berî 15 tîpên mayî di navbera Izhar û Idghamê de bi dengê pozê nerm tê xwendin.",
   tajwidRule4Name: "Mad Thobi'i (Xwezayî)",
   tajwidRule4Exp: "Mad (مَدّ) tê wateya 'dirêjkirin'. Dema Fathah + Alif (ا), Kasrah + Ya Sukun (يْ) an Dhammah + Wawu Sukun (وْ) tê 2 lêdan tê dirêjkirin.",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "Piştgiriya WebApp-a IQRO Quran bikin",
+  dashboardDonationBannerTitle: "Bexşa Pêşvebirina WebApps-ên IQRO Quran",
+  dashboardDonationBannerDesc: "Bi bexşên Pi coin alîkarî bikin ku IQRO Quran Digital ji bo xwendekar, mamoste û malbatên li seranserê cîhanê belaş, bê reklam û her tim pêşkeftî bimîne.",
+  dashboardDonationBannerCta: "Niha Bexş Bikin",
 };

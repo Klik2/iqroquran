@@ -1034,4 +1034,10 @@ export const plStrings: Record<TranslationKeys, string> = {
   tajwidRule3Exp: "Ikhfa' (إِخْفَاء) oznacza 'ukrycie'. Przed pozostałymi 15 literami wymawia się miękko między Izhar a Idgham z nosowością.",
   tajwidRule4Name: "Mad Thobi'i (Naturalne)",
   tajwidRule4Exp: "Mad (مَدّ) oznacza 'wydłużenie'. Trwa 2 takty, gdy Fathah łączy się z Alif (ا), Kasrah z Ya Sukun (يْ) lub Dhammah z Wawu Sukun (وْ).",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "Wesprzyj WebApp IQRO Quran",
+  dashboardDonationBannerTitle: "Darowizna na rozwój aplikacji IQRO Quran WebApps",
+  dashboardDonationBannerDesc: "Pomóż utrzymać IQRO Quran Digital bezpłatnym, wolnym od reklam i stale rozwijanym dla uczniów, nauczycieli i rodzin na całym świecie dzięki darowiznom w monetach Pi.",
+  dashboardDonationBannerCta: "Wesprzyj teraz",
 };

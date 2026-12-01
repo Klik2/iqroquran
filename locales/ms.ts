@@ -1008,4 +1008,10 @@ export const msStrings: Record<TranslationKeys, string> = {
   tajwidRule3Exp: "Ikhfa' (إِخْفَاء) dibaca samar antara Izhar dan Idgham dengan dengung apabila bertemu baki 15 huruf.",
   tajwidRule4Name: "Mad Thobi'i (Asli)",
   tajwidRule4Exp: "Mad (مَدّ) Thobi'i dibaca panjang 2 harakat apabila Fathah diikuti Alif (ا), Kasrah diikuti Ya Sukun (يْ), atau Dhammah diikuti Wau Sukun (وْ).",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "Sokong WebApp IQRO Quran",
+  dashboardDonationBannerTitle: "Derma Pembangunan WebApps IQRO Quran",
+  dashboardDonationBannerDesc: "Bantu mengekalkan IQRO Quran Digital secara percuma, bebas iklan, dan terus berkembang untuk pelajar, guru mengaji, serta keluarga di seluruh dunia melalui derma syiling Pi.",
+  dashboardDonationBannerCta: "Derma Sekarang",
 };

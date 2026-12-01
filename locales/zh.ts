@@ -1034,4 +1034,10 @@ export const zhStrings: Record<TranslationKeys, string> = {
   tajwidRule3Exp: "Ikhfa' (إِخْفَاء) 意为“隐藏轻读”。在其余 15 个字母前，介于 Izhar 与 Idgham 之间轻柔带鼻音读出。",
   tajwidRule4Name: "Mad Thobi'i（自然长音）",
   tajwidRule4Exp: "Mad (مَدّ) 意为“延长”。当 Fathah 后接 Alif (ا)、Kasrah 后接 Ya Sukun (يْ) 或 Dhammah 后接 Wawu Sukun (وْ) 时延音 2 拍。",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "支持 IQRO Quran 网页应用",
+  dashboardDonationBannerTitle: "捐赠支持 IQRO Quran WebApps 开发",
+  dashboardDonationBannerDesc: "通过 Pi 币捐赠，帮助全球学习者、教师和家庭继续免费、无广告地使用并不断完善 IQRO Quran Digital。",
+  dashboardDonationBannerCta: "立即捐赠",
 };

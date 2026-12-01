@@ -1008,4 +1008,10 @@ export const trStrings: Record<TranslationKeys, string> = {
   tajwidRule3Exp: "İhfa (إِخْفَاء) kalan 15 harfte İzhar ile İdğam arası gunneli gizlemektir.",
   tajwidRule4Name: "Medd-i Tabiî (Aslî)",
   tajwidRule4Exp: "Med (مَدّ) Tabiî 2 hareke uzatmadır: Fethah sonrası Elif (ا), Kesre sonrası sakin Ya (يْ) veya Damme sonrası sakin Vav (وْ).",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "IQRO Quran WebApp’i Destekleyin",
+  dashboardDonationBannerTitle: "IQRO Quran WebApps Geliştirme Bağışı",
+  dashboardDonationBannerDesc: "Pi coin bağışlarıyla IQRO Quran Digital’in dünya genelindeki öğrenciler, öğretmenler ve aileler için ücretsiz, reklamsız ve sürekli gelişen yapısını koruyun.",
+  dashboardDonationBannerCta: "Şimdi Bağış Yap",
 };

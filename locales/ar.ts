@@ -1008,4 +1008,10 @@ export const arStrings: Record<TranslationKeys, string> = {
   tajwidRule3Exp: "الإخفاء (إِخْفَاء) حالة وسط بين الإظهار والإدغام مع بقاء الغنة عند 15 حرفاً.",
   tajwidRule4Name: "المد الطبيعي (الأصلي)",
   tajwidRule4Exp: "المد (مَدّ) الطبيعي يمد بمقدار حركتين عندما يتلو الفتحة ألف (ا) أو الكسرة ياء ساكنة (يْ) أو الضمة واو ساكنة (وْ).",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "دعم تطبيق الويب IQRO Quran",
+  dashboardDonationBannerTitle: "تبرّع لتطوير تطبيقات الويب IQRO Quran",
+  dashboardDonationBannerDesc: "ساهم في إبقاء IQRO Quran Digital مجانياً وخالياً من الإعلانات ومتطوراً باستمرار للطلاب والمعلمين والعائلات حول العالم عبر التبرع بعملات Pi.",
+  dashboardDonationBannerCta: "تبرّع الآن",
 };

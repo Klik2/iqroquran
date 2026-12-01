@@ -1008,4 +1008,10 @@ export const deStrings: Record<TranslationKeys, string> = {
   tajwidRule3Exp: "Ikhfa' (إِخْفَاء) verdecktes Lesen mit Nasalierung bei den übrigen 15 Buchstaben.",
   tajwidRule4Name: "Mad Thobi'i (Natürlich)",
   tajwidRule4Exp: "Mad (مَدّ) Thobi'i wird 2 Schläge gedehnt bei Fathah+Alif (ا), Kasrah+Ya Sukun (يْ) oder Dhammah+Wawu Sukun (وْ).",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "IQRO Quran WebApp unterstützen",
+  dashboardDonationBannerTitle: "Spende für die Entwicklung der IQRO Quran WebApps",
+  dashboardDonationBannerDesc: "Helfen Sie mit, IQRO Quran Digital kostenlos, werbefrei und für Lernende, Lehrkräfte und Familien weltweit über Pi-Coin-Spenden weiterzuentwickeln.",
+  dashboardDonationBannerCta: "Jetzt spenden",
 };

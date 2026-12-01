@@ -1034,4 +1034,10 @@ export const filStrings: Record<TranslationKeys, string> = {
   tajwidRule3Exp: "Ang Ikhfa' (إِخْفَاء) ay 'pagtatago'. Bago ang natitirang 15 letra, binabasa itong banayad sa pagitan ng Izhar at Idgham na may himig sa ilong.",
   tajwidRule4Name: "Mad Thobi'i (Likas)",
   tajwidRule4Exp: "Ang Mad (مَدّ) ay 'pagpapahaba'. Pinahahaba nang 2 kumpas kapag may Fathah + Alif (ا), Kasrah + Ya Sukun (يْ), o Dhammah + Wawu Sukun (وْ).",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "Suportahan ang IQRO Quran WebApp",
+  dashboardDonationBannerTitle: "Donasyon para sa Pagpapaunlad ng IQRO Quran WebApps",
+  dashboardDonationBannerDesc: "Tumulong na panatilihing libre, walang ad, at patuloy na umuunlad ang IQRO Quran Digital para sa mga mag-aaral, guro, at pamilya sa buong mundo gamit ang mga donasyong Pi coin.",
+  dashboardDonationBannerCta: "Mag-donate Ngayon",
 };

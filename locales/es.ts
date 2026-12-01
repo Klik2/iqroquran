@@ -1008,4 +1008,10 @@ export const esStrings: Record<TranslationKeys, string> = {
   tajwidRule3Exp: "Ikhfa' (إِخْفَاء) lectura oculta con nasalización ante las 15 letras restantes.",
   tajwidRule4Name: "Mad Thobi'i (Natural)",
   tajwidRule4Exp: "Mad (مَدّ) Thobi'i dura 2 tiempos tras Fathah+Alif (ا), Kasrah+Ya Sukun (يْ) o Dhammah+Wawu Sukun (وْ).",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "Apoya la WebApp IQRO Quran",
+  dashboardDonationBannerTitle: "Donación para el desarrollo de WebApps IQRO Quran",
+  dashboardDonationBannerDesc: "Ayuda a mantener IQRO Quran Digital gratuito, sin anuncios y en mejora continua para estudiantes, maestros y familias de todo el mundo mediante donaciones en Pi.",
+  dashboardDonationBannerCta: "Donar ahora",
 };

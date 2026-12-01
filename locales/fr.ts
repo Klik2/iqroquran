@@ -1008,4 +1008,10 @@ export const frStrings: Record<TranslationKeys, string> = {
   tajwidRule3Exp: "Ikhfa' (إِخْفَاء) dissimulation douce nasalisée devant les 15 autres lettres.",
   tajwidRule4Name: "Mad Thobi'i (Naturel)",
   tajwidRule4Exp: "Mad (مَدّ) Thobi'i allonge sur 2 temps après Fathah+Alif (ا), Kasrah+Ya Sukun (يْ) ou Dhammah+Wawu Sukun (وْ).",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "Soutenir la WebApp IQRO Quran",
+  dashboardDonationBannerTitle: "Don pour le développement des WebApps IQRO Quran",
+  dashboardDonationBannerDesc: "Aidez à garder IQRO Quran Digital gratuit, sans publicité et en amélioration continue pour les apprenants, enseignants et familles du monde entier grâce aux dons en Pi.",
+  dashboardDonationBannerCta: "Faire un don",
 };

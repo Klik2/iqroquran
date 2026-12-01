@@ -1034,4 +1034,10 @@ export const nlStrings: Record<TranslationKeys, string> = {
   tajwidRule3Exp: "Ikhfa' (إِخْفَاء) betekent 'verbergen'. Vóór een van de overige 15 letters wordt de klank zacht en nasaal tussen Izhar en Idgham gelezen.",
   tajwidRule4Name: "Mad Thobi'i (Natuurlijk)",
   tajwidRule4Exp: "Mad (مَدّ) betekent 'verlenging'. Mad Thobi'i duurt 2 tellen bij Fathah + Alif (ا), Kasrah + Ya Sukun (يْ) of Dhammah + Wawu Sukun (وْ).",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "Steun de IQRO Quran WebApp",
+  dashboardDonationBannerTitle: "Donatie voor de ontwikkeling van IQRO Quran WebApps",
+  dashboardDonationBannerDesc: "Help IQRO Quran Digital gratis, reclamevrij en voortdurend in ontwikkeling te houden voor studenten, leraren en gezinnen wereldwijd via Pi-muntdonaties.",
+  dashboardDonationBannerCta: "Nu doneren",
 };

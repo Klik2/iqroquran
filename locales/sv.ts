@@ -1034,4 +1034,10 @@ export const svStrings: Record<TranslationKeys, string> = {
   tajwidRule3Exp: "Ikhfa' (إِخْفَاء) betyder 'att dölja'. Före de övriga 15 bokstäverna uttalas ljudet dämpat mellan Izhar och Idgham med nasalisering.",
   tajwidRule4Name: "Mad Thobi'i (Naturlig)",
   tajwidRule4Exp: "Mad (مَدّ) betyder 'förlängning'. Hålls i 2 takter när Fathah följs av Alif (ا), Kasrah av Ya Sukun (يْ) eller Dhammah av Wawu Sukun (وْ).",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "Stöd IQRO Quran WebApp",
+  dashboardDonationBannerTitle: "Donation för utveckling av IQRO Quran WebApps",
+  dashboardDonationBannerDesc: "Hjälp till att hålla IQRO Quran Digital gratis, reklamfritt och ständigt växande för elever, lärare och familjer världen över genom Pi-myntdonationer.",
+  dashboardDonationBannerCta: "Donera nu",
 };

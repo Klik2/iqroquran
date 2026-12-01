@@ -1008,4 +1008,10 @@ export const ruStrings: Record<TranslationKeys, string> = {
   tajwidRule3Exp: "Ихфа (إِخْفَاء) — скрытое чтение с гунной перед остальными 15 буквами.",
   tajwidRule4Name: "Мад Табии (Естественный)",
   tajwidRule4Exp: "Мад (مَدّ) Табии тянется 2 счёта после Фатхи с Алифом (ا), Касры с Йа Сукун (يْ) или Даммы с Вав Сукун (وْ).",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "Поддержите веб-приложение IQRO Quran",
+  dashboardDonationBannerTitle: "Пожертвование на развитие веб-приложений IQRO Quran",
+  dashboardDonationBannerDesc: "Помогите сохранить IQRO Quran Digital бесплатным, без рекламы и постоянно развивающимся для учеников, учителей и семей по всему миру через пожертвования монетами Pi.",
+  dashboardDonationBannerCta: "Поддержать сейчас",
 };

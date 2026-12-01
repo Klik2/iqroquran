@@ -1034,4 +1034,10 @@ export const enStrings: Record<TranslationKeys, string> = {
   tajwidRule3Exp: "Ikhfa' (إِخْفَاء) means 'to conceal'. When Nun Sukun or Tanwin meets any of the remaining 15 letters, it is pronounced softly between Izhar and Idgham with nasalization.",
   tajwidRule4Name: "Mad Thobi'i (Natural)",
   tajwidRule4Exp: "Mad (مَدّ) means 'elongation'. Mad Thobi'i stretches the vowel for 2 beats, occurring when Fathah is followed by Alif (ا), Kasrah by Ya Sukun (يْ), or Dhammah by Wawu Sukun (وْ).",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "Support IQRO Quran WebApp",
+  dashboardDonationBannerTitle: "Support IQRO Quran WebApps Development",
+  dashboardDonationBannerDesc: "Help keep IQRO Quran Digital free, ad-free, and continuously improving for students, teachers, and families worldwide through Pi coin donations.",
+  dashboardDonationBannerCta: "Donate Now",
 };

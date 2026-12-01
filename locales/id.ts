@@ -1033,6 +1033,12 @@ export const idStrings = {
   tajwidRule3Exp: "Ikhfa' (إِخْفَاء) berarti 'samar'. Jika Nun Sukun atau Tanwin bertemu dengan 15 huruf sisa, maka dibaca samar-samar antara Izhar dan Idgham, sambil didengungkan.",
   tajwidRule4Name: "Mad Thobi'i (Asli)",
   tajwidRule4Exp: "Mad (مَدّ) berarti 'panjang'. Mad Thobi'i adalah bacaan panjang 2 harakat. Terjadi jika huruf berharakat Fathah diikuti Alif (ا), Kasrah diikuti Ya Sukun (يْ), atau Dhammah diikuti Wau Sukun (وْ).",
+
+  // Dashboard Bottom Donation Banner
+  dashboardDonationBannerBadge: "Dukung WebApp IQRO Quran",
+  dashboardDonationBannerTitle: "Donasi Pengembangan WebApps IQRO Quran",
+  dashboardDonationBannerDesc: "Bantu menjaga IQRO Quran Digital tetap gratis, bebas iklan, dan terus berkembang bagi pelajar, guru ngaji, serta keluarga di seluruh dunia melalui donasi koin Pi.",
+  dashboardDonationBannerCta: "Donasi Sekarang",
 };
 
 
