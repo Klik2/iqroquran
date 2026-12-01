@@ -36,6 +36,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
     signInWithPi,
     signInAsGuest,
     isAuthenticating,
+    authError,
     authErrorKey,
     clearAuthError,
   } = usePiAuth();
@@ -250,8 +251,13 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
               className="flex items-start gap-2.5 text-left p-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700/50 text-xs text-amber-800 dark:text-amber-200"
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
-              <div className="space-y-1">
+              <div className="space-y-1 min-w-0">
                 <p className="font-medium leading-relaxed">{t(activeErrorKey)}</p>
+                {authError &&
+                  authError !== activeErrorKey &&
+                  authError !== t(activeErrorKey) && (
+                    <p className="text-[11px] opacity-90 break-words">{authError}</p>
+                  )}
                 <p className="text-[11px] opacity-85">{t('piBrowserHint')}</p>
               </div>
             </div>

@@ -80,11 +80,18 @@ const Donation: React.FC = () => {
     } catch (err: any) {
       triggerHaptic('error');
       setPhase('error');
-      const translatedMsg =
+      const baseMsg =
         err instanceof PiAuthError
           ? t(err.translationKey)
           : err?.message || t('donationErrorGeneric' as TranslationKeys);
-      setStatusMessage(translatedMsg);
+      const extraDetail =
+        err instanceof PiAuthError &&
+        err.message &&
+        err.message !== err.translationKey &&
+        err.message !== baseMsg
+          ? ` (${err.message})`
+          : '';
+      setStatusMessage(`${baseMsg}${extraDetail}`);
     }
   };
 
