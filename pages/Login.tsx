@@ -9,16 +9,12 @@ import {
   Check,
   Search,
   ChevronDown,
-  ExternalLink,
 } from 'lucide-react';
 import { useTranslation, languages, TranslationKeys } from '../contexts/LanguageContext';
 import { usePiAuth } from '../contexts/PiAuthContext';
 import {
-  isPiBrowserOrSandbox,
-  PI_APP_PINET_URL,
   PI_REGISTER_URL,
   PiAuthError,
-  redirectToPiBrowserApp,
 } from '../services/piService';
 import { triggerHaptic } from '../utils/haptics';
 
@@ -46,7 +42,6 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
   const [localErrorKey, setLocalErrorKey] = useState<TranslationKeys | null>(null);
   const [successUsername, setSuccessUsername] = useState<string | null>(null);
-  const [isRedirectingPi, setIsRedirectingPi] = useState(false);
 
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [langFilter, setLangFilter] = useState('');
@@ -87,13 +82,6 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
     setSuccessUsername(null);
     clearAuthError();
 
-    // If opened outside Pi Browser / Pi Sandbox, route user to Pi Browser Sign-In gateway -> IQRO Quran PiNet URL
-    if (!isPiBrowserOrSandbox()) {
-      setIsRedirectingPi(true);
-      redirectToPiBrowserApp();
-      return;
-    }
-
     try {
       const user = await signInWithPi();
       triggerHaptic('success');
@@ -115,7 +103,6 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
     clearAuthError();
     setLocalErrorKey(null);
     setSuccessUsername(null);
-    setIsRedirectingPi(false);
     signInAsGuest();
     onLogin();
     navigate('/');
@@ -253,28 +240,6 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
               <p className="font-semibold leading-relaxed">
                 {t('piLoginSuccess', { username: successUsername })}
               </p>
-            </div>
-          )}
-
-          {/* External Browser Redirect Notice */}
-          {isRedirectingPi && (
-            <div
-              role="status"
-              className="flex items-start gap-2.5 text-left p-3 rounded-xl bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-700/50 text-xs text-purple-900 dark:text-purple-200"
-            >
-              <Loader2 className="w-4 h-4 shrink-0 mt-0.5 animate-spin text-[#7030A0] dark:text-purple-300" />
-              <div className="space-y-1.5">
-                <p className="font-medium leading-relaxed">{t('piRedirectingNotice')}</p>
-                <a
-                  href={PI_APP_PINET_URL}
-                  target="_top"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-bold text-[#7030A0] dark:text-purple-300 underline"
-                >
-                  <span>{t('piOpenInPiBrowserLink')}</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
             </div>
           )}
 

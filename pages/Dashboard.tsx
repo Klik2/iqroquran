@@ -6,7 +6,8 @@ import LiveTvMurotal from '../components/LiveTvMurotal';
 import { fetchAllSurahs, fetchSurah } from '../services/quranService';
 import { LoadingSpinner, ErrorMessage } from '../components/ui/Feedback'; // Import ErrorMessage
 import { useTranslation, TranslationKeys } from '../contexts/LanguageContext';
-import { Play, Pause, Loader2 } from 'lucide-react';
+import { Play, Pause, Loader2, HeartHandshake, Coins, ArrowRight } from 'lucide-react';
+import { triggerHaptic } from '../utils/haptics';
 import MediaCarousel from '../components/ui/MediaCarousel';
 import HadithCard from '../components/ui/HadithCard';
 import PopupDisplay from '../components/ui/PopupDisplay';
@@ -128,6 +129,38 @@ const Dashboard: React.FC = () => {
 
       {/* NEW: Live TV Murotal Section */}
       <LiveTvMurotal t={t} />
+
+      {/* Bottom Donation Banner for IQRO Quran WebApp Development */}
+      <section
+        aria-label={t('dashboardDonationBannerTitle' as TranslationKeys)}
+        className="rounded-2xl bg-gradient-to-br from-[#4f1d7a] via-[#6b21a8] to-emerald-dark text-white p-5 sm:p-6 shadow-lg border border-purple-400/20 overflow-hidden min-w-0"
+      >
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
+          <div className="space-y-2 min-w-0 flex-1">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-300">
+              <HeartHandshake className="w-4 h-4 shrink-0" />
+              <span>{t('dashboardDonationBannerBadge' as TranslationKeys)}</span>
+            </div>
+            <h2 className="text-lg sm:text-xl font-bold leading-snug">
+              {t('dashboardDonationBannerTitle' as TranslationKeys)}
+            </h2>
+            <p className="text-xs sm:text-sm text-purple-100/90 leading-relaxed max-w-2xl">
+              {t('dashboardDonationBannerDesc' as TranslationKeys)}
+            </p>
+          </div>
+          <div className="shrink-0">
+            <Link
+              to="/donation"
+              onClick={() => triggerHaptic('tap')}
+              className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#3b125c] font-bold text-sm shadow-md transition min-h-[44px]"
+            >
+              <Coins className="w-4 h-4 shrink-0" />
+              <span>{t('dashboardDonationBannerCta' as TranslationKeys)}</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <DailyDuaToast />
     </div>
