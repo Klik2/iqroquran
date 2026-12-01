@@ -117,8 +117,9 @@ export async function authenticateWithPiSdk(
     throw new PiAuthError('piErrTokenMissing');
   }
 
-  // Step 2: Exchange accessToken strictly once per sign-in (server-side via Express, or static fallback if backend routes do not exist).
+  // Step 2: Exchange accessToken strictly once per sign-in (server-side via Express/serverless, or static fallback if backend route is absent or unconfigured before App Studio exchange).
   let res: Response;
+  let backendUnreachable = false;
   try {
     res = await fetch('/api/pi/auth/login', {
       method: 'POST',
@@ -131,15 +132,24 @@ export async function authenticateWithPiSdk(
       }),
     });
   } catch {
-    throw new PiAuthError('piErrNetwork');
+    backendUnreachable = true;
+    res = new Response(null, { status: 0 });
   }
 
   const contentType = (res.headers.get('content-type') || '').toLowerCase();
-  const isBackendMissing =
-    res.status === 404 || res.status === 405 || !contentType.includes('application/json');
+  const isJson = contentType.includes('application/json');
+  const payload = isJson ? await res.json().catch(() => ({})) : {};
 
-  // If deployed on a static-only host without Express (/api/*), perform the single App Studio exchange directly
-  if (isBackendMissing) {
+  // Only fall back to direct App Studio exchange when the backend did NOT attempt an App Studio call
+  // (e.g. static hosting 404/405/HTML or unconfigured serverless route throwing 500/503 before calling App Studio).
+  const isBackendMissingOrUnconfigured =
+    backendUnreachable ||
+    res.status === 404 ||
+    res.status === 405 ||
+    !isJson ||
+    ((res.status === 500 || res.status === 503) && !payload?.appStudioAttempted);
+
+  if (isBackendMissingOrUnconfigured) {
     try {
       const staticRes = await fetch(PI_APP_STUDIO_LOGIN_URL, {
         method: 'POST',
@@ -151,9 +161,10 @@ export async function authenticateWithPiSdk(
       const staticData = await staticRes.json().catch(() => ({}));
       const uid = staticData?.user?.uid || staticData?.uid;
       const username = staticData?.user?.username || staticData?.username;
-      const sessionToken = staticData?.sessionToken || staticData?.token;
+      const sessionToken =
+        staticData?.sessionToken || staticData?.token || (staticRes.ok && uid ? `pi_${uid}` : '');
 
-      if (!staticRes.ok || !uid || !username || !sessionToken) {
+      if (!staticRes.ok || !uid || !username) {
         throw new PiAuthError(
           'piErrServerVerifyFailed',
           staticData?.error || staticData?.message
@@ -172,7 +183,6 @@ export async function authenticateWithPiSdk(
     }
   }
 
-  const payload = await res.json().catch(() => ({}));
   const resolvedToken = payload?.sessionToken || payload?.token;
   if (!res.ok || !payload?.user?.uid || !payload?.user?.username || !resolvedToken) {
     if (payload?.errorCode === 'piErrNetwork') {
@@ -206,7 +216,12 @@ export async function fetchPiSessionMe(
 
     const contentType = (res.headers.get('content-type') || '').toLowerCase();
     const isJson = contentType.includes('application/json');
-    if (res.status === 404 || res.status === 405 || !isJson) {
+    if (res.status === 404 || res.status === 405 || res.status >= 500 || !isJson) {
+      return { authenticated: false, backendAvailable: false };
+    }
+
+    const data = await res.json().catch(() => ({}));
+    if (data?.stateless) {
       return { authenticated: false, backendAvailable: false };
     }
 
@@ -214,7 +229,6 @@ export async function fetchPiSessionMe(
       return { authenticated: false, backendAvailable: true };
     }
 
-    const data = await res.json().catch(() => ({}));
     if (data?.authenticated && data?.user?.uid && data?.user?.username) {
       return { authenticated: true, user: data.user, backendAvailable: true };
     }
