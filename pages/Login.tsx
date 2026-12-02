@@ -2,20 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {
   Loader2,
-  AlertCircle,
-  CheckCircle2,
-  UserCheck,
+  LogIn,
   Languages,
   Check,
   Search,
   ChevronDown,
 } from 'lucide-react';
-import { useTranslation, languages, TranslationKeys } from '../contexts/LanguageContext';
+import { useTranslation, languages } from '../contexts/LanguageContext';
 import { usePiAuth } from '../contexts/PiAuthContext';
-import {
-  PI_REGISTER_URL,
-  PiAuthError,
-} from '../services/piService';
 import { triggerHaptic } from '../utils/haptics';
 
 interface LoginProps {
@@ -32,17 +26,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
     isLoading: isTranslating,
     translationError,
   } = useTranslation();
-  const {
-    signInWithPi,
-    signInAsGuest,
-    isAuthenticating,
-    authError,
-    authErrorKey,
-    clearAuthError,
-  } = usePiAuth();
-
-  const [localErrorKey, setLocalErrorKey] = useState<TranslationKeys | null>(null);
-  const [successUsername, setSuccessUsername] = useState<string | null>(null);
+  const { signInAsGuest, clearAuthError } = usePiAuth();
 
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [langFilter, setLangFilter] = useState('');
@@ -77,39 +61,13 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
     triggerHaptic('success');
   };
 
-  const handlePiLogin = async () => {
-    triggerHaptic('tap');
-    setLocalErrorKey(null);
-    setSuccessUsername(null);
-    clearAuthError();
-
-    try {
-      const user = await signInWithPi();
-      triggerHaptic('success');
-      setSuccessUsername(user.username);
-      window.setTimeout(() => {
-        onLogin();
-        navigate('/');
-      }, 850);
-    } catch (err) {
-      triggerHaptic('error');
-      if (!(err instanceof PiAuthError)) {
-        setLocalErrorKey('piErrGeneric');
-      }
-    }
-  };
-
-  const handleGuestLogin = () => {
+  const handleSignIn = () => {
     triggerHaptic('tap');
     clearAuthError();
-    setLocalErrorKey(null);
-    setSuccessUsername(null);
     signInAsGuest();
     onLogin();
     navigate('/');
   };
-
-  const activeErrorKey = authErrorKey || localErrorKey;
 
   return (
     <div
@@ -216,7 +174,14 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
       {/* Main Login Card */}
       <div className="w-full max-w-sm text-center">
-        <div className="flex items-center justify-center gap-3 mb-3">
+        <p
+          dir="rtl"
+          className="font-arabic text-2xl sm:text-3xl text-emerald-dark dark:text-emerald-light mb-4 leading-relaxed"
+        >
+          بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+        </p>
+
+        <div className="flex items-center justify-center gap-3 mb-6">
           <img
             src="/assets/aistudio/IQRO_Quran_logo_1848fd23.jpg"
             alt="IQRO Quran Logo"
@@ -226,86 +191,15 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
             IQRO Quran
           </h1>
         </div>
-        <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 mb-6">
-          {t('piLoginSubtitle')}
-        </p>
 
-        <div className="bg-white dark:bg-dark-blue-card p-6 sm:p-8 rounded-2xl shadow-lg space-y-5 border border-gray-100 dark:border-gray-700/60">
-          {/* Login Success Banner */}
-          {successUsername && (
-            <div
-              role="status"
-              className="flex items-start gap-2.5 text-left p-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-700/50 text-xs text-emerald-800 dark:text-emerald-200"
-            >
-              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
-              <p className="font-semibold leading-relaxed">
-                {t('piLoginSuccess', { username: successUsername })}
-              </p>
-            </div>
-          )}
-
-          {/* Error Banner */}
-          {activeErrorKey && !successUsername && (
-            <div
-              role="alert"
-              className="flex items-start gap-2.5 text-left p-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700/50 text-xs text-amber-800 dark:text-amber-200"
-            >
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
-              <div className="space-y-1 min-w-0">
-                <p className="font-medium leading-relaxed">{t(activeErrorKey)}</p>
-                {authError &&
-                  authError !== activeErrorKey &&
-                  authError !== t(activeErrorKey) && (
-                    <p className="text-[11px] opacity-90 break-words">{authError}</p>
-                  )}
-                <p className="text-[11px] opacity-85">{t('piBrowserHint')}</p>
-              </div>
-            </div>
-          )}
-
+        <div className="bg-white dark:bg-dark-blue-card p-6 sm:p-8 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700/60">
           <button
             type="button"
-            onClick={() => void handlePiLogin()}
-            disabled={isAuthenticating || Boolean(successUsername)}
-            className="w-full flex items-center justify-center gap-3 bg-[#7030A0] hover:bg-[#5b2484] disabled:opacity-70 text-white font-semibold py-3.5 px-4 rounded-xl shadow-md transition min-h-[48px]"
+            onClick={handleSignIn}
+            className="w-full flex items-center justify-center gap-2 bg-emerald-dark text-white font-semibold py-3.5 px-4 rounded-xl hover:bg-opacity-90 shadow-md transition min-h-[48px]"
           >
-            {isAuthenticating ? (
-              <>
-                <Loader2 className="w-5 h-5 animate-spin shrink-0" />
-                <span>{t('authenticatingPi')}</span>
-              </>
-            ) : (
-              <>
-                <span
-                  aria-hidden="true"
-                  className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-400 text-[#4a1870] font-bold text-lg leading-none shadow-sm shrink-0"
-                >
-                  π
-                </span>
-                <span>{t('loginWithPi')}</span>
-              </>
-            )}
-          </button>
-
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300 dark:border-gray-600"></div>
-            </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-2.5 bg-white dark:bg-dark-blue-card text-gray-500 dark:text-gray-400">
-                {t('or')}
-              </span>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleGuestLogin}
-            disabled={isAuthenticating || Boolean(successUsername)}
-            className="w-full flex items-center justify-center gap-2 bg-emerald-dark text-white font-semibold py-3 px-4 rounded-xl hover:bg-opacity-90 disabled:opacity-60 transition min-h-[48px]"
-          >
-            <UserCheck className="w-5 h-5 shrink-0" />
-            <span>{t('continueAsGuest')}</span>
+            <LogIn className="w-5 h-5 shrink-0" />
+            <span>{t('loginSignInButton')}</span>
           </button>
         </div>
 
@@ -321,17 +215,8 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
           {t('loginAgreementSuffix') && ` ${t('loginAgreementSuffix')}`}
         </p>
 
-        {/* Bottom Pi Network Registration Prompt */}
         <p className="mt-4 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-          {t('piNoAccountPrefix')}
-          <a
-            href={PI_REGISTER_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-[#7030A0] dark:text-purple-300 underline hover:opacity-80"
-          >
-            {t('piRegisterHereLink')}
-          </a>
+          {t('loginTranslateHint')}
         </p>
       </div>
     </div>

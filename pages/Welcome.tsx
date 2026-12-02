@@ -55,13 +55,9 @@ const Welcome: React.FC<{ onFinish: () => void }> = ({ onFinish }) => {
         <div className="flex items-center justify-center min-h-screen bg-soft-white dark:bg-dark-blue px-4">
             <div className="flex flex-col items-center justify-center text-center">
                 <div className="w-36 h-36 sm:w-40 sm:h-40 mx-auto mb-8 rounded-full overflow-hidden shadow-lg border-2 border-gold-dark dark:border-gold-light bg-white flex items-center justify-center">
-                    <video
-                        src="/assets/aistudio/IQRO_Quran_logo_4fd1d23e.mp4"
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        aria-label="IQRO Quran Digital Logo"
+                    <img
+                        src="/assets/aistudio/IQRO_Quran_logo_1848fd23.jpg"
+                        alt="IQRO Quran Digital Logo"
                         className="w-full h-full object-cover"
                     />
                 </div>

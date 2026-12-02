@@ -76,6 +76,8 @@ const Donation: React.FC = () => {
 
     try {
       await signInWithPi();
+      setPhase('idle');
+      setStatusMessage('');
       triggerHaptic('success');
     } catch (err: any) {
       triggerHaptic('error');
