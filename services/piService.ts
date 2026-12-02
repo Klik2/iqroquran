@@ -97,14 +97,15 @@ export async function authenticateWithPiSdk(
 
   let authResult: PiAuthResult;
   try {
-    // Step 1: Sign the user in in the browser using ["username"].
+    // Request both 'username' and 'payments' scopes per Pi SDK Authentication & Payment Flow docs
     // Keep ONLY accessToken; ignore browser-supplied uid and username.
     authResult = await window.Pi.authenticate(
-      ['username'],
+      ['username', 'payments'],
       (incompletePayment: PiPaymentDTO) => {
         void reportIncompletePaymentToServer(incompletePayment, bearerTokenForIncomplete);
       }
     );
+    paymentsScopeGranted = true;
   } catch (err: any) {
     const rawMsg = String(err?.message || '').toLowerCase();
     if (rawMsg.includes('cancel')) {
