@@ -1040,4 +1040,6 @@ export const svStrings: Record<TranslationKeys, string> = {
   dashboardDonationBannerTitle: "Donation för utveckling av IQRO Quran WebApps",
   dashboardDonationBannerDesc: "Hjälp till att hålla IQRO Quran Digital gratis, reklamfritt och ständigt växande för elever, lärare och familjer världen över genom Pi-myntdonationer.",
   dashboardDonationBannerCta: "Donera nu",
+  loginSignInButton: "Logga in",
+  loginTranslateHint: "Klicka på översättningsikonen längst upp till höger för att byta språk.",
 };

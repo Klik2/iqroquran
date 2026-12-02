@@ -1039,6 +1039,8 @@ export const idStrings = {
   dashboardDonationBannerTitle: "Donasi Pengembangan WebApps IQRO Quran",
   dashboardDonationBannerDesc: "Bantu menjaga IQRO Quran Digital tetap gratis, bebas iklan, dan terus berkembang bagi pelajar, guru ngaji, serta keluarga di seluruh dunia melalui donasi koin Pi.",
   dashboardDonationBannerCta: "Donasi Sekarang",
+  loginSignInButton: "Sign in",
+  loginTranslateHint: "Untuk merubah bahasa klik icon translate di pojok kanan atas",
 };
 
 

@@ -1014,4 +1014,6 @@ export const deStrings: Record<TranslationKeys, string> = {
   dashboardDonationBannerTitle: "Spende für die Entwicklung der IQRO Quran WebApps",
   dashboardDonationBannerDesc: "Helfen Sie mit, IQRO Quran Digital kostenlos, werbefrei und für Lernende, Lehrkräfte und Familien weltweit über Pi-Coin-Spenden weiterzuentwickeln.",
   dashboardDonationBannerCta: "Jetzt spenden",
+  loginSignInButton: "Anmelden",
+  loginTranslateHint: "Um die Sprache zu ändern, klicken Sie oben rechts auf das Übersetzungssymbol.",
 };

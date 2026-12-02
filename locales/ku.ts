@@ -1040,4 +1040,6 @@ export const kuStrings: Record<TranslationKeys, string> = {
   dashboardDonationBannerTitle: "Bexşa Pêşvebirina WebApps-ên IQRO Quran",
   dashboardDonationBannerDesc: "Bi bexşên Pi coin alîkarî bikin ku IQRO Quran Digital ji bo xwendekar, mamoste û malbatên li seranserê cîhanê belaş, bê reklam û her tim pêşkeftî bimîne.",
   dashboardDonationBannerCta: "Niha Bexş Bikin",
+  loginSignInButton: "Çûna nav",
+  loginTranslateHint: "Ji bo guherandina zimanî, li îkona wergerandinê ya li goşeyê jorîn ê rastê bikirtînin.",
 };

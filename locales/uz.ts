@@ -1040,4 +1040,6 @@ export const uzStrings: Record<TranslationKeys, string> = {
   dashboardDonationBannerTitle: "IQRO Quran WebApps rivoji uchun xayriya",
   dashboardDonationBannerDesc: "Pi tangalari xayriyasi orqali butun dunyodagi oʻquvchilar, ustozlar va oilalar uchun IQRO Quran Digital-ni bepul, reklamasiz va doimiy rivojlanib borishiga yordam bering.",
   dashboardDonationBannerCta: "Hozir xayriya qilish",
+  loginSignInButton: "Kirish",
+  loginTranslateHint: "Tilni o'zgartirish uchun yuqori o'ng burchakdagi tarjima belgisini bosing.",
 };

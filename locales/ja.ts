@@ -1040,4 +1040,6 @@ export const jaStrings: Record<TranslationKeys, string> = {
   dashboardDonationBannerTitle: "IQRO Quran WebApps 開発へのご寄付",
   dashboardDonationBannerDesc: "Piコインでのご寄付を通じて、世界中の学習者・指導者・ご家族のために IQRO Quran Digital を無料かつ広告なしで継続的に発展させるご支援をお願いします。",
   dashboardDonationBannerCta: "今すぐ寄付する",
+  loginSignInButton: "サインイン",
+  loginTranslateHint: "言語を変更するには、右上の翻訳アイコンをクリックしてください。",
 };

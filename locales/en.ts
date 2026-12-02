@@ -1040,4 +1040,6 @@ export const enStrings: Record<TranslationKeys, string> = {
   dashboardDonationBannerTitle: "Support IQRO Quran WebApps Development",
   dashboardDonationBannerDesc: "Help keep IQRO Quran Digital free, ad-free, and continuously improving for students, teachers, and families worldwide through Pi coin donations.",
   dashboardDonationBannerCta: "Donate Now",
+  loginSignInButton: "Sign in",
+  loginTranslateHint: "To change the language, click the translate icon in the top right corner.",
 };

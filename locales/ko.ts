@@ -1040,4 +1040,6 @@ export const koStrings: Record<TranslationKeys, string> = {
   dashboardDonationBannerTitle: "IQRO Quran WebApps 개발 후원",
   dashboardDonationBannerDesc: "Pi 코인 후원을 통해 전 세계 학습자, 교사 및 가족을 위해 IQRO Quran Digital이 광고 없이 무료로 계속 발전할 수 있도록 도와주세요.",
   dashboardDonationBannerCta: "지금 후원하기",
+  loginSignInButton: "로그인",
+  loginTranslateHint: "언어를 변경하려면 오른쪽 상단의 번역 아이콘을 클릭하세요.",
 };

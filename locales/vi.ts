@@ -1040,4 +1040,6 @@ export const viStrings: Record<TranslationKeys, string> = {
   dashboardDonationBannerTitle: "Quyên góp phát triển WebApps IQRO Quran",
   dashboardDonationBannerDesc: "Hãy giúp duy trì IQRO Quran Digital miễn phí, không quảng cáo và không ngừng phát triển cho học viên, giáo viên và gia đình trên toàn thế giới qua quyên góp Pi coin.",
   dashboardDonationBannerCta: "Quyên góp ngay",
+  loginSignInButton: "Đăng nhập",
+  loginTranslateHint: "Để thay đổi ngôn ngữ, hãy nhấp vào biểu tượng dịch ở góc trên bên phải.",
 };

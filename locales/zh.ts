@@ -1040,4 +1040,6 @@ export const zhStrings: Record<TranslationKeys, string> = {
   dashboardDonationBannerTitle: "捐赠支持 IQRO Quran WebApps 开发",
   dashboardDonationBannerDesc: "通过 Pi 币捐赠，帮助全球学习者、教师和家庭继续免费、无广告地使用并不断完善 IQRO Quran Digital。",
   dashboardDonationBannerCta: "立即捐赠",
+  loginSignInButton: "登录",
+  loginTranslateHint: "如需更改语言，请点击右上角的翻译图标。",
 };

@@ -1014,4 +1014,6 @@ export const msStrings: Record<TranslationKeys, string> = {
   dashboardDonationBannerTitle: "Derma Pembangunan WebApps IQRO Quran",
   dashboardDonationBannerDesc: "Bantu mengekalkan IQRO Quran Digital secara percuma, bebas iklan, dan terus berkembang untuk pelajar, guru mengaji, serta keluarga di seluruh dunia melalui derma syiling Pi.",
   dashboardDonationBannerCta: "Derma Sekarang",
+  loginSignInButton: "Log masuk",
+  loginTranslateHint: "Untuk menukar bahasa, klik ikon terjemahan di sudut kanan atas.",
 };

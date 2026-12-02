@@ -1014,4 +1014,6 @@ export const ruStrings: Record<TranslationKeys, string> = {
   dashboardDonationBannerTitle: "Пожертвование на развитие веб-приложений IQRO Quran",
   dashboardDonationBannerDesc: "Помогите сохранить IQRO Quran Digital бесплатным, без рекламы и постоянно развивающимся для учеников, учителей и семей по всему миру через пожертвования монетами Pi.",
   dashboardDonationBannerCta: "Поддержать сейчас",
+  loginSignInButton: "Войти",
+  loginTranslateHint: "Чтобы изменить язык, нажмите на значок перевода в правом верхнем углу.",
 };
