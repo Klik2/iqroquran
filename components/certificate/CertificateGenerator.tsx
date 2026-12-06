@@ -7,7 +7,11 @@ import { Award } from 'lucide-react';
 import certificateBgUrl from '../../src/assets/images/certificate_bg_1796435686013.jpg';
 
 interface CertificateGeneratorProps {
-  data: CertificateData & { practiceAvg?: number; examAvg?: number };
+  data: CertificateData & {
+    practiceAvg?: number;
+    examAvg?: number;
+    isSurahCertificate?: boolean;
+  };
   certificateRef: React.RefObject<HTMLDivElement>;
   userNameInput: string;
 }
@@ -56,7 +60,9 @@ const CertificateGenerator: React.FC<CertificateGeneratorProps> = ({ data, certi
                 <p className="text-base text-slate-700">{t('certAwardedTo')}</p>
                 <p className="text-3xl font-bold break-words" style={{ color: '#036666' }}>{userNameInput || t('defaultIqroUser')}</p>
                 <p className="text-base text-slate-700">{t('certForCompleting')}</p>
-                <p className="text-2xl font-bold" style={{ color: '#B8860B' }}>{t('iqroLevel')} {data.levelTitle}</p>
+                <p className="text-2xl font-bold" style={{ color: '#B8860B' }}>
+                  {data.isSurahCertificate ? data.levelTitle : `${t('iqroLevel')} ${data.levelTitle}`}
+                </p>
             </div>
             
             {data.score !== undefined && (
